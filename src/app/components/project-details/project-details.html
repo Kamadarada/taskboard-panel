@@ -1,0 +1,71 @@
+<div class="details-page">
+
+  <button class="back-btn" (click)="goBack()">&#8592; Voltar</button>
+
+  @if (isLoading()) {
+    <div class="skeleton-header">
+      <div>
+        <div class="skeleton skeleton-title"></div>
+        <div class="skeleton skeleton-description"></div>
+      </div>
+      <div class="skeleton-meta">
+        <div class="skeleton skeleton-meta-item"></div>
+        <div class="skeleton skeleton-meta-item"></div>
+      </div>
+    </div>
+
+    <div class="skeleton skeleton-section-title"></div>
+
+    <div class="tasks-list">
+      @for (_ of [1, 2, 3]; track $index) {
+        <div class="skeleton-task-card">
+          <div class="skeleton-task-header">
+            <div class="skeleton skeleton-task-name"></div>
+            <div class="skeleton-badges">
+              <div class="skeleton skeleton-badge"></div>
+              <div class="skeleton skeleton-badge"></div>
+            </div>
+          </div>
+          <div class="skeleton skeleton-task-desc"></div>
+          <div class="skeleton skeleton-task-date"></div>
+        </div>
+      }
+    </div>
+  } @else {
+    @if (project()) {
+      <div class="project-header">
+        <div>
+          <h1 class="project-name">{{ project()!.name }}</h1>
+          <p class="project-description">{{ project()!.description }}</p>
+        </div>
+        <div class="project-meta">
+          <span class="meta-item">{{ project()!.tasksCount }} tarefas</span>
+          <span class="meta-item">Criado em {{ project()!.createdAt | date:'dd/MM/yyyy' }}</span>
+        </div>
+      </div>
+    }
+
+    <div class="section-title">Tarefas</div>
+
+    @if (tasks().length === 0) {
+      <p class="empty-state">Nenhuma task encontrada para este projeto.</p>
+    }
+
+    <div class="tasks-list">
+      @for (task of tasks(); track task.id) {
+        <div class="task-card">
+          <div class="task-header">
+            <span class="task-name">{{ task.name }}</span>
+            <div class="task-badges">
+              <span class="badge priority-{{ task.priority.toLowerCase() }}">{{ task.priority }}</span>
+              <span class="badge status-{{ task.status.toLowerCase() }}">{{ task.status }}</span>
+            </div>
+          </div>
+          <p class="task-description">{{ task.description }}</p>
+          <span class="task-date">{{ task.createdAt | date:'dd/MM/yyyy' }}</span>
+        </div>
+      }
+    </div>
+  }
+
+</div>

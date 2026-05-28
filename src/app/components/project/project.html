@@ -1,0 +1,16 @@
+<div class="projects-page">
+  <h1 class="page-title">Projetos</h1>
+
+  <div class="projects-grid">
+    @for (project of projects(); track project.id) {
+      <div class="project-card" (click)="goToProject(project.id)">
+        <div class="card-header">
+          <h2 class="card-title">{{ project.name }}</h2>
+          <span class="task-badge">{{ project.tasksCount }} tasks</span>
+        </div>
+        <p class="card-description">{{ project.description }}</p>
+        <span class="card-date">Atualizado em {{ project.updatedAt | date: 'dd/MM/yyyy' }}</span>
+      </div>
+    }
+  </div>
+</div>
