@@ -1,59 +1,56 @@
-# TaskboardPanel
+# Taskboard Panel
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 21.2.13.
+Frontend de gerenciamento de projetos e tarefas, construído com **Angular 21** e **Angular Material**. Permite visualizar projetos, navegar pelos detalhes de cada um e criar novas tarefas de forma intuitiva.
 
-## Development server
+## Telas
 
-To start a local development server, run:
+### Detalhes do Projeto
+
+Exibe as informações do projeto (nome, descrição, quantidade de tarefas e data de criação) junto com a lista de tarefas, cada uma com badges de prioridade e status.
+
+![Project Details](docs/screenshots/project-details.png)
+
+### Criar Nova Tarefa
+
+Dialog acessível pelo botão **Nova tarefa**, com campos para nome, descrição, prioridade (Baixa / Média / Alta) e status inicial (A fazer / Em progresso / Concluída).
+
+![Create Task Dialog](docs/screenshots/create-task-dialog.png)
+
+## Stack
+
+- **Angular 21** — framework principal
+- **Angular Material** — componentes de UI (Dialog, Snackbar)
+- **RxJS** — chamadas HTTP e composição de observáveis
+- **Vitest** — testes unitários
+
+## Pré-requisitos
+
+- Node.js 20+
+- Angular CLI 21: `npm install -g @angular/cli`
+- Backend rodando em `http://localhost:8080` (veja a API esperada abaixo)
+
+## Rodando localmente
 
 ```bash
+npm install
 ng serve
 ```
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+Acesse `http://localhost:4200`. A aplicação recarrega automaticamente ao editar os arquivos.
 
-## Code scaffolding
+## API esperada
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+| Método | Rota | Descrição |
+|--------|------|-----------|
+| `GET` | `/v1/projects` | Lista paginada de projetos |
+| `GET` | `/v1/projects/:id` | Detalhes de um projeto |
+| `GET` | `/v1/tasks/project/:id` | Tarefas de um projeto |
+| `POST` | `/v1/tasks` | Cria uma nova tarefa |
 
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## Scripts
 
 ```bash
-ng build
+ng build        # Build de produção (dist/)
+ng test         # Testes unitários com Vitest
+ng e2e          # Testes end-to-end (requer framework configurado)
 ```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
-
-```bash
-ng e2e
-```
-
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
-
-## Additional Resources
-
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
