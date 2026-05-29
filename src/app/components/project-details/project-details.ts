@@ -6,10 +6,15 @@ import { IProject } from '../../models/project.model';
 import { ITask } from '../../models/task.model';
 import { TaskService } from '../../services/task.service';
 import { forkJoin } from 'rxjs';
+import { CreateTask } from './dialog/create-task/create-task';
+import { MatDialog } from '@angular/material/dialog';
+import { MatSnackBar } from '@angular/material/snack-bar';
+import { TaskPriorityPipe } from '../../pipes/task-priority-pipe';
+import { TaskStatusPipe } from '../../pipes/task-status-pipe';
 
 @Component({
   selector: 'app-project-details',
-  imports: [DatePipe],
+  imports: [DatePipe, TaskPriorityPipe, TaskStatusPipe],
   templateUrl: './project-details.html',
   styleUrl: './project-details.css',
 })
@@ -18,6 +23,9 @@ export class ProjectDetails {
   private readonly _router = inject(Router);
   private readonly _projectService = inject(ProjectService);
   private readonly _taskService = inject(TaskService);
+  private currentProjectId = this._route.snapshot.paramMap.get('id');
+  private readonly dialog = inject(MatDialog);
+  private readonly snackBar = inject(MatSnackBar);
 
   project = signal<IProject | null>(null);
   tasks = signal<ITask[]>([]);
@@ -27,16 +35,34 @@ export class ProjectDetails {
     this._router.navigate(['/project']);
   }
 
-  ngOnInit() {
-    const id = this._route.snapshot.paramMap.get('id');
+  addTask() {
+    if (!this.currentProjectId) {
+      return;
+    }
 
-    if (!id) {
+    let dialogRef = this.dialog.open(CreateTask, {
+      data: { projectId: this.currentProjectId },
+      width: '600px',
+    });
+
+    dialogRef.afterClosed().subscribe((task) => {
+      if (task) {
+        this.tasks.update((current) => [...current, task]);
+        this.snackBar.open('Tarefa criada com sucesso!', 'Fechar', { duration: 3000 });
+      }
+    });
+  }
+
+  ngOnInit() {
+    this.currentProjectId = this._route.snapshot.paramMap.get('id');
+
+    if (!this.currentProjectId) {
       return;
     }
 
     forkJoin({
-      project: this._projectService.getProjectById(id),
-      tasks: this._taskService.getProjectTasks(id),
+      project: this._projectService.getProjectById(this.currentProjectId),
+      tasks: this._taskService.getProjectTasks(this.currentProjectId),
     }).subscribe(({ project, tasks }) => {
       this.project.set(project);
       this.tasks.set(tasks.content);

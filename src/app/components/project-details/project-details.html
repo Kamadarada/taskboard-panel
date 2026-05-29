@@ -45,7 +45,10 @@
       </div>
     }
 
-    <div class="section-title">Tarefas</div>
+    <div style= "display: flex; justify-content: space-between; margin-bottom: 20px; align-items: center;">
+      <div class="section-title">Tarefas</div>
+      <button (click)="addTask()">Nova tarefa</button>
+    </div>
 
     @if (tasks().length === 0) {
       <p class="empty-state">Nenhuma task encontrada para este projeto.</p>
@@ -57,8 +60,8 @@
           <div class="task-header">
             <span class="task-name">{{ task.name }}</span>
             <div class="task-badges">
-              <span class="badge priority-{{ task.priority.toLowerCase() }}">{{ task.priority }}</span>
-              <span class="badge status-{{ task.status.toLowerCase() }}">{{ task.status }}</span>
+              <span class="badge priority-{{ task.priority.toLowerCase() }}">{{ task.priority | taskPriority }}</span>
+              <span class="badge status-{{ task.status.toLowerCase() }}">{{ task.status | taskStatus }}</span>
             </div>
           </div>
           <p class="task-description">{{ task.description }}</p>

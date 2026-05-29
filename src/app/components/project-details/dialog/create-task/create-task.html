@@ -1,0 +1,42 @@
+<h2 mat-dialog-title>Nova Tarefa</h2>
+
+<mat-dialog-content>
+  <form [formGroup]="taskForm" (ngSubmit)="submitTask()" id="taskForm">
+    <div class="field">
+      <label for="name">Nome</label>
+      <input id="name" type="text" formControlName="name" placeholder="Ex: Implementar login" />
+    </div>
+
+    <div class="field">
+      <label for="description">Descrição</label>
+      <input id="description" type="text" formControlName="description" placeholder="Descreva a tarefa..." />
+    </div>
+
+    <div class="field">
+      <label for="priority">Prioridade</label>
+      <select id="priority" formControlName="priority">
+        <option value="LOW">Baixa</option>
+        <option value="MEDIUM">Média</option>
+        <option value="HIGH">Alta</option>
+      </select>
+    </div>
+
+    <div class="field">
+      <label for="status">Status</label>
+      <select id="status" formControlName="status">
+        <option value="TODO">A fazer</option>
+        <option value="IN_PROGRESS">Em progresso</option>
+        <option value="DONE">Concluído</option>
+      </select>
+    </div>
+  </form>
+</mat-dialog-content>
+
+<mat-dialog-actions>
+  <div class="actions">
+    <button class="btn-cancel" type="button" (click)="dialogRef.close(null)">Cancelar</button>
+    <button class="btn-submit" type="submit" form="taskForm" [disabled]="taskForm.invalid || isLoading()">
+      {{ isLoading() ? 'Criando...' : 'Criar tarefa' }}
+    </button>
+  </div>
+</mat-dialog-actions>

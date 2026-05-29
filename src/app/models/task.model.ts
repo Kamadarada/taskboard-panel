@@ -11,3 +11,12 @@ export interface ITask {
   createdAt: Date;
   updatedAt: Date;
 }
+
+
+export interface ICreateTaskRequest {
+  name: string;
+  description: string;
+  priority: TaskPriority;
+  status: TaskStatus;
+  projectId: string;
+}
